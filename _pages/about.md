@@ -24,6 +24,11 @@ Email: kaiwen_hu [at] berkeley (dot) edu
 - 2024.09: Our paper on equivariant self-supervised learning theory is accepted by NeurIPS 2024!
 
 ## Publications
+__PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL__  
+Kaiwen Hu, Hyunin Lee, Joseph Suh, Serina Chang, Shuai Shao, Yong Zhang, Namyong Park, Xiaoqiang Luo, Luke Simon, Somayeh Sojoudi  
+Under review.  
+[PDF](https://arxiv.org/abs/2611.33648) | [Code](https://github.com/kaotty/PRIOR)
+
 __Reinforcement Learning via Value Gradient Flow__  
 Haoran Xu*, __Kaiwen Hu*__, Somayeh Sojoudi, Amy Zhang  
 In ICLR 2026.  
