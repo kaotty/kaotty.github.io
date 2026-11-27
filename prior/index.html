@@ -3,210 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f4">
-  <meta name="description" content="Why do models stop using tools? Explore PRIOR, a study of the reasoning before a tool call and the behaviors that survive reinforcement learning.">
-  <meta property="og:title" content="PRIOR · Why do models stop using tools?">
-  <meta property="og:description" content="An illustrated research project on pre-call reasoning, training data and tool-use retention.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="PRIOR investigates what a model learns from the reasoning before a tool call, and which tool-use behaviors survive reinforcement learning.">
+  <meta property="og:title" content="PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL">
+  <meta property="og:description" content="An illustrated research project on the reasoning that makes a tool call useful.">
   <meta property="og:type" content="article">
   <link rel="canonical" href="https://kaotty.github.io/prior/">
-  <title>PRIOR · Why do models stop using tools?</title>
+  <title>PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL</title>
   <link rel="stylesheet" href="./page.css">
-  <link rel="stylesheet" href="./hero.css">
-  <link rel="stylesheet" href="./evidence.css">
+  <link rel="stylesheet" href="./scene.css">
+  <script defer src="./scene.js"></script>
   <script defer src="./page.js"></script>
-  <script defer src="./hero.js"></script>
-  <script defer src="./evidence.js"></script>
 </head>
 <body id="top">
-  <a href="#main" class="skip">Skip to article</a>
-  <header class="mast">
-    <div class="shell mast-row">
-      <a class="wordmark" href="#top" aria-label="PRIOR project home"><span class="logo-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>PRIOR</a>
-      <nav aria-label="Primary"><a href="#setup">The experiment</a><a href="#evidence">Results</a><a href="#cite">Cite</a></nav>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="dateline"><span>Machine learning</span><b aria-hidden="true">/</b><time datetime="2026-11">November 2026</time></p>
-        <h1 id="hero-title">Why do models<br>stop using <em>tools?</em></h1>
-        <p class="hero-lede">Two models get almost the same accuracy after reinforcement learning. One reaches for a tool on <strong>75%</strong> of questions. The other does so on just <strong>5%</strong>. What did their demonstrations teach them?</p>
-        <div class="actions"><a class="btn btn-primary" href="https://arxiv.org/abs/2611.33648">Read the paper</a><a class="btn btn-plain" href="https://github.com/kaotty/PRIOR">View code</a></div>
-      </div>
-      <figure class="prior-trace" data-prior-trace>
-  <div class="prior-trace__rail">
-    <span class="prior-trace__name"><span class="prior-trace__mark" aria-hidden="true"></span>Trace viewer</span>
-    <span class="prior-trace__tool">Zoom</span>
-  </div>
-  <div class="prior-trace__display">
-    <svg class="prior-trace__chart" viewBox="0 0 448 206" role="img" aria-labelledby="prior-trace-title prior-trace-desc">
-      <title id="prior-trace-title">Two curves almost overlap at sample C</title>
-      <desc id="prior-trace-desc">An orange solid line and a light blue dashed line are plotted against samples A, B and C. A circular inset magnifies the two lines at C. The orange line is slightly higher.</desc>
-      <defs>
-        <pattern id="prior-trace-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-          <path d="M16 0H0V16" fill="none" stroke="#314954" stroke-width=".6"/>
-        </pattern>
-        <clipPath id="prior-trace-lens"><circle cx="362" cy="97" r="55"/></clipPath>
-        <path id="prior-trace-solid" d="M35 154 L54 151 L69 141 L83 143 L97 136 L113 134 L128 123 L144 126 L159 114 L175 110 L190 104 L204 105 L218 94 L230 92 L242 86 L250 82 L261 80 L273 72"/>
-        <path id="prior-trace-dashed" d="M35 132 L53 124 L69 134 L84 120 L99 123 L112 115 L128 112 L143 121 L159 107 L175 110 L190 99 L203 94 L216 98 L230 86 L241 88 L250 84 L261 85 L274 78"/>
-      </defs>
-      <rect width="448" height="206" fill="#192f3a"/>
-      <rect width="448" height="206" fill="url(#prior-trace-grid)"/>
-      <g class="prior-trace__legend" fill="#dbe7e4" font-size="10">
-        <path d="M24 19h15" stroke="#ff916c" stroke-width="2.7"/><text x="45" y="22">Solid</text>
-        <path d="M92 19h16" stroke="#9fdae2" stroke-width="2" stroke-dasharray="4 3"/><text x="114" y="22">Dashed</text>
-      </g>
-      <g stroke="#6c8189" stroke-width=".7" fill="none">
-        <path d="M35 43v121h239" stroke="#a1b3b5"/>
-        <path d="M35 150h238 M35 110h238 M35 70h238" stroke-dasharray="2 6"/>
-        <path d="M69 164v4 M159 164v4 M250 164v4" stroke="#bdcbca"/>
-      </g>
-      <g fill="#b3c4c9" class="prior-trace__axis" font-size="9" text-anchor="end">
-        <text x="28" y="153">30</text><text x="28" y="113">50</text><text x="28" y="73">70</text>
-      </g>
-      <g class="prior-trace__axis" font-size="11" text-anchor="middle">
-        <text x="69" y="184" fill="#bfcece">A</text><text x="159" y="184" fill="#bfcece">B</text>
-        <rect x="240" y="171" width="20" height="17" rx="2" fill="#f8dbc2"/><text x="250" y="183.5" fill="#243742">C</text>
-      </g>
-      <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-        <use href="#prior-trace-dashed" stroke="#9fdae2" stroke-width="2.1" stroke-dasharray="4.6 3.8"/>
-        <use href="#prior-trace-solid" stroke="#ff916c" stroke-width="2.8"/>
-        <path d="M250 164V98" stroke="#c4d0cb" stroke-width="1" stroke-dasharray="2 4"/>
-      </g>
-      <g class="prior-trace__scope" fill="none" stroke="#f4dfbf">
-        <rect x="236" y="69" width="28" height="28" rx="1" stroke-width="1.1" stroke-dasharray="3 3"/>
-        <path d="M240 69h-4v4m24-4h4v4m0 20v4h-4m-20 0h-4v-4" stroke-width="1.7"/>
-      </g>
-      <g class="prior-trace__connector" fill="none" stroke="#dacaab" stroke-width=".9" stroke-dasharray="3 3">
-        <path d="M264 69l52-6 M264 97l45 16"/>
-      </g>
-      <circle cx="362" cy="97" r="59" fill="#142934" stroke="#729394" stroke-width="1"/>
-      <g clip-path="url(#prior-trace-lens)">
-        <circle cx="362" cy="97" r="55" fill="#263f4a"/>
-        <path d="M304 64h116m-116 28h116m-116 28h116m-116 28h116M329 39v116m28-116v116m28-116v116m28-116v116" stroke="#3f5860" stroke-width=".8"/>
-        <g fill="none" transform="translate(360 91) scale(4) translate(-250 -82)" stroke-linecap="round" stroke-linejoin="round">
-          <use href="#prior-trace-dashed" stroke="#a7dfe6" stroke-width=".7" stroke-dasharray="1.55 1.3"/>
-          <use href="#prior-trace-solid" stroke="#ff916c" stroke-width=".95"/>
-        </g>
-        <path d="M360 45v103" stroke="#d0e2e0" stroke-width="1" stroke-dasharray="2 4"/>
-        <circle cx="360" cy="99" r="3.1" stroke="#263f4a" stroke-width="1.2" fill="#a7dfe6"/>
-        <circle cx="360" cy="91" r="3.2" stroke="#263f4a" stroke-width="1.2" fill="#ff916c"/>
-        <g class="prior-trace__values" aria-hidden="true" font-size="11" font-weight="700">
-          <rect x="364" y="62" width="24" height="15" rx="2" fill="#1c333e"/>
-          <text x="368" y="73" fill="#ffad91">64</text>
-          <rect x="359" y="114" width="24" height="15" rx="2" fill="#1c333e"/>
-          <text x="363" y="125" fill="#b9eef2">63</text>
-        </g>
-      </g>
-      <circle cx="362" cy="97" r="55" stroke="#f2dfbc" stroke-width="1.7" fill="none"/>
-      <g class="prior-trace__axis" fill="#e8e4d3" font-size="10" text-anchor="middle" letter-spacing="1">
-        <text x="362" y="174">C · 4× DETAIL</text>
-      </g>
-    </svg>
-  </div>
-  <figcaption class="prior-trace__caption">
-    <span class="prior-trace__note">Illustrative example</span>
-    <div class="prior-trace__nav" data-prior-trace-nav aria-label="Explore the tool call" hidden>
-      <button type="button" data-step="question" id="prior-trace-tab-question" aria-controls="prior-trace-question">Question</button>
-      <button type="button" data-step="call" id="prior-trace-tab-call" aria-controls="prior-trace-call">Call</button>
-      <button type="button" data-step="answer" id="prior-trace-tab-answer" aria-controls="prior-trace-answer">Answer</button>
-    </div>
-    <div class="prior-trace__panel" id="prior-trace-question">
-      <p class="prior-trace__prompt">Which curve is higher at C?</p>
-      <p>The two lines almost meet. The model needs a closer look.</p>
-    </div>
-    <div class="prior-trace__panel" id="prior-trace-call" hidden>
-      <p class="prior-trace__prompt">Zoom in on sample C.</p>
-      <p>The model calls Zoom on the marked box and receives the enlarged crop.</p>
-    </div>
-    <div class="prior-trace__panel" id="prior-trace-answer" hidden>
-      <p class="prior-trace__prompt">The solid orange curve is higher.</p>
-      <p>At C it reads 64, one unit above the dashed blue curve at 63.</p>
-    </div>
-    <noscript><p>Zoom returns the enlarged crop at C. The solid orange curve reads 64 and the dashed blue curve reads 63.</p></noscript>
+  <a class="skip" href="#article">Skip to article</a>
+  <main>
+    <header class="masthead">
+      <h1><span>PRIOR: Pre-Call Reasoning in SFT</span> <span>and Its Influence on Tool-Use Retention under RL</span></h1>
+      <p class="authors"><span><a href="https://kaotty.github.io/">Kaiwen Hu</a><sup>1</sup>,</span> <span>Hyunin Lee<sup>1</sup>,</span> <span>Joseph Suh<sup>1</sup>,</span> <span>Serina Chang<sup>1</sup>,</span> <span>Shuai Shao<sup>2</sup>,</span> <span>Yong Zhang<sup>2</sup>,</span> <span>Namyong Park<sup>2</sup>,</span> <span>Xiaoqiang Luo<sup>2</sup>,</span> <span>Luke Simon<sup>2</sup>,</span> <span>Somayeh Sojoudi<sup>1</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> University of California, Berkeley</span><span><sup>2</sup> Meta</span></p>
+      <nav class="resources" aria-label="Paper resources">
+        <a href="https://arxiv.org/pdf/2611.33648"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg>Paper</a>
+        <a href="https://arxiv.org/abs/2611.33648"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16 M6 20l5-6 M14 9l4-5 M9 3l11 14"/></svg>arXiv</a>
+        <a href="https://github.com/kaotty/PRIOR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16"/></svg>Code</a>
+      </nav>
+    </header>
+
+    <div class="summary"><p><strong>TL;DR</strong> &nbsp;What a model learns about a tool depends on the reasoning it sees <em>before</em> the call. At roughly the same training budget, selecting demonstrations with more reasoning per call improved accuracy on all five benchmarks after reinforcement learning. On some benchmarks, the model even used tools less often.</p></div>
+
+    <div class="intro-scene" id="example"><figure class="prior-scene" data-scene aria-labelledby="scene-question">
+  <figcaption class="prior-scene__cap">
+    <span class="prior-scene__kicker">Worked example · ChartQA</span>
+    <strong id="scene-question">What percentage of 2024 revenue came from 4G and 5G?</strong>
   </figcaption>
-</figure>
-    </section>
-    <div class="credit-band">
-      <div class="shell credits">
-        <div><p class="label">The paper</p><p class="paper-title">PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL</p></div>
-        <div class="byline"><p><a href="https://kaotty.github.io/">Kaiwen Hu</a><sup>1</sup>, Hyunin Lee<sup>1</sup>, Joseph Suh<sup>1</sup>, Serina Chang<sup>1</sup>, Shuai Shao<sup>2</sup>, Yong Zhang<sup>2</sup>, Namyong Park<sup>2</sup>, Xiaoqiang Luo<sup>2</sup>, Luke Simon<sup>2</sup>, Somayeh Sojoudi<sup>1</sup></p><p class="affils"><span><sup>1</sup> UC Berkeley</span><span><sup>2</sup> Meta</span></p></div>
-      </div>
+  <div class="prior-scene__plot">
+    <div class="prior-scene__paper">
+      <img src="./assets/chartqa_input.png" width="993" height="312" alt="Original revenue chart. In 2024, 2G earned 25, 3G earned 40, 4G earned 540, and 5G earned 210 billion US dollars.">
+      <svg class="prior-scene__markup" viewBox="0 0 993 312" aria-hidden="true">
+        <rect class="prior-scene__shade" x="71" y="74" width="699" height="194" rx="3"/>
+        <rect class="prior-scene__selection" x="778" y="100" width="151" height="177" rx="4"/>
+        <path class="prior-scene__under" d="M786 277v6h132v-6"/>
+      </svg>
     </div>
-    <div class="shell reader">
-      <aside class="contents"><div class="rail">
-        <p class="label">In this article</p>
-        <nav aria-label="Article contents">
-          <a href="#setup">Tools &amp; training</a><a href="#observation">The puzzle</a><a href="#filtering">Length filtering</a><a href="#evidence">Benchmark results</a><a href="#ablations">Five ablations &amp; checks</a><a href="#robustness">Robustness</a><a href="#cite">Citation</a>
-        </nav>
-      </div></aside>
-      <article>
-        <section class="chapter first" id="setup" aria-labelledby="setup-title">
-          <p class="label section-label">Tools &amp; training</p>
-          <h2 id="setup-title">What happens inside a tool call?</h2>
-          <p>A model reading a chart can answer straight away, zoom in on a label, or run a calculation in Python. In <strong>tool-integrated reasoning</strong>, the model can pause, call a tool, read what comes back, and continue working. We call the reasoning it writes immediately before each call <strong>pre-call reasoning</strong>.</p>
-          <figure class="casepanel">
-            <figcaption><span class="label">From the paper · ChartQA</span><strong>What share of 2024 revenues came from 4G and 5G?</strong></figcaption>
-            <a class="chart-input" href="./assets/chartqa_input.png" aria-label="Open the original ChartQA input at full size"><img src="./assets/chartqa_input.png" width="993" height="312" loading="lazy" alt="Mobile operator revenues by generation. In 2024, revenues in billions of US dollars were 25 for 2G, 40 for 3G, 540 for 4G and 210 for 5G."></a>
-            <div class="answers">
-              <div><p class="label">Original High · Code</p><strong>138.89%</strong><code>(540 + 210) / 540</code><p>The denominator only counts 4G. Python executes the calculation exactly as requested.</p></div>
-              <div><p class="label">LF50 · Code</p><strong>92.02%</strong><code>(540 + 210) / (25 + 40 + 540 + 210)</code><p>The model identifies all four revenue categories before it asks Python to divide.</p></div>
-            </div>
-          </figure>
-          <p class="fig-note">The chart is the original input from the paper. The calculations summarize the two model traces. <a href="https://arxiv.org/pdf/2611.33648#page=8">Read both traces in Figure 3.</a></p>
-          <h3>How we train the model</h3>
-          <div class="pipeline" aria-label="Three stages of the experiment">
-            <div><span class="pipe-mark data-mark" aria-hidden="true"><i></i><i></i><i></i></span><h4>Build demonstrations</h4><p>Each example shows a question, the reasoning, any calls and returns, and a final answer.</p></div>
-            <div><span class="pipe-mark imitate-mark" aria-hidden="true"><i></i><i></i><i></i></span><h4>Imitate them · SFT</h4><p>Supervised fine-tuning teaches the starting model to generate the assistant’s part of each example.</p></div>
-            <div><span class="pipe-mark rl-mark" aria-hidden="true"><i></i></span><h4>Reward the answer · RL</h4><p>The model tries new questions. GRPO reinforces correct final answers. Calling a tool earns no separate reward.</p></div>
+  </div>
+  <div class="prior-scene__screen">
+    <div class="prior-scene__row" data-shot="0" hidden>
+      <div class="prior-scene__reason"><span class="prior-scene__speaker">Read the chart</span><p>4G and 5G earned $750B together. What should Python divide that by?</p></div>
+      <div class="prior-scene__math" aria-label="4G plus 5G equals 750 billion dollars"><span>540 + 210</span><span class="prior-scene__equals">=</span><b>750</b></div>
+    </div>
+    <div class="prior-scene__row" data-shot="1" hidden>
+      <div class="prior-scene__reason"><span class="prior-scene__speaker">Original High calls Python</span><p>The model divides by 4G revenue alone. That makes the share exceed 100%.</p></div>
+      <div class="prior-scene__math" aria-label="750 divided by 540 equals 138.89 percent"><span class="prior-scene__fraction"><span>750</span><span>540</span></span><span class="prior-scene__equals">=</span><b>138.89%</b></div>
+    </div>
+    <div class="prior-scene__row" data-shot="2" hidden>
+      <div class="prior-scene__reason"><span class="prior-scene__speaker">LF50 calls Python</span><p>This model adds all four categories first. Total 2024 revenue was $815B.</p></div>
+      <div class="prior-scene__math" aria-label="750 divided by 815 equals 92.02 percent"><span class="prior-scene__fraction"><span>750</span><span>815</span></span><span class="prior-scene__equals">=</span><b>92.02%</b></div>
+    </div>
+    <div class="prior-scene__row prior-scene__end" data-shot="3">
+      <div class="prior-scene__reason"><span class="prior-scene__speaker">What changed?</span><p>Python executed both calculations correctly. The reasoning before the call determined the denominator.</p></div>
+      <div class="prior-scene__ending"><span>Original High <b>138.89%</b></span><span>LF50 <b>92.02%</b></span></div>
+    </div>
+  </div>
+  <div class="prior-scene__control" hidden>
+    <button type="button" class="prior-scene__action" aria-label="Pause animation"><span class="prior-scene__symbol" aria-hidden="true"></span><span data-scene-button-label>Pause</span></button>
+    <div class="prior-scene__track" aria-hidden="true"><i></i></div>
+    <span class="prior-scene__counter" aria-hidden="true">1 / 4</span>
+  </div>
+  <div class="prior-scene__notes">
+    <details><summary>Read the example</summary><p>In 2024, revenues in billions were 25 (2G), 40 (3G), 540 (4G) and 210 (5G). Original High asked Python to divide 750 by 540, giving 138.89%. LF50 divided the same 750 by 25 + 40 + 540 + 210, giving 92.02%.</p></details>
+    <a href="https://arxiv.org/pdf/2611.33648#page=8">Original traces in Figure 3</a>
+  </div>
+</figure></div>
+
+    <article class="article" id="article">
+      <section class="chapter" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">How does a model learn when to use a tool?</h2>
+        <p>When a model answers a question about an image, it can respond directly, zoom in on a detail, or run Python. After a call, it sees the result and continues reasoning. In the opening example, Python could divide the numbers either model gave it. The hard part was deciding <em>which numbers belonged in the calculation</em>. We call the model’s reasoning immediately before it asks for help <strong>pre-call reasoning</strong>.</p>
+        <figure class="pipeline" aria-label="Training has two stages">
+          <div><span class="stage-term">Supervised fine-tuning (SFT)</span><strong>Learn from worked examples</strong><p>The model imitates demonstrations that show the reasoning, the calls and the answer.</p></div>
+          <span class="connector" aria-hidden="true"><svg viewBox="0 0 38 18"><path d="M1 9h33m-7-7 7 7-7 7"/></svg></span>
+          <div><span class="stage-term">Reinforcement learning (RL)</span><strong>Try questions with tools available</strong><p>The model earns a reward for a correct final answer. A tool call itself earns no reward.</p></div>
+        </figure>
+      </section>
+      <section class="chapter" id="observation" aria-labelledby="observation-title">
+        <h2 id="observation-title">Show a model more calls. Will it keep using tools?</h2>
+        <p>We gave the same starting model three kinds of demonstrations. In <strong>Low</strong>, a tool-using example makes one call. In <strong>Medium</strong> it makes two or three, and in <strong>High</strong> it makes at least four. We kept the supervision budgets similar and gave each model the same RL training.</p>
+        <figure class="original-plots">
+          <div class="plot-pair">
+            <div><h3>Training accuracy</h3><a href="./assets/rl_training_acc.png" aria-label="Enlarge original training accuracy plot"><img width="1000" height="773" alt="Low, Medium and High achieve similar training accuracy across 32 RL updates." loading="lazy" src="./assets/rl_training_acc.png"></a></div>
+            <div><h3>Share of rollouts using a tool</h3><a href="./assets/rl_init_rate.png" aria-label="Enlarge original tool initiation plot"><img width="1000" height="786" alt="Tool initiation stays high for Low, declines for Medium and falls close to zero for High over 32 RL updates." loading="lazy" src="./assets/rl_init_rate.png"></a></div>
           </div>
-          <p>We start with Qwen2.5-VL-7B and vary the demonstrations used for SFT. Every run then sees the same 16,384 RL questions in the same order for 32 updates. This lets us ask which habits from SFT survive when the reward only measures the final answer.</p>
-        </section>
-        <section class="chapter" id="observation" aria-labelledby="observation-title">
-          <p class="label section-label">The puzzle</p>
-          <h2 id="observation-title">Similar scores hide three very different habits.</h2>
-          <p>Our three datasets each have 2,000 demonstrations and roughly the same token budget. They differ in tool-call depth. A tool-using example in <strong>Low</strong> makes one call, <strong>Medium</strong> makes two or three, and <strong>High</strong> makes at least four. All three include 500 direct-answer examples.</p>
-          <figure class="plot-module">
-            <figcaption class="plot-cap"><span class="label">Original training curves · Figure 1</span><strong>Follow the same 32 RL updates</strong></figcaption>
-            <div class="plot-nav" aria-label="Choose a training metric" hidden>
-              <button type="button" data-plot="initiation" aria-pressed="true">Tool initiation</button><button type="button" data-plot="accuracy" aria-pressed="false">Training accuracy</button><button type="button" data-plot="depth" aria-pressed="false">Call depth</button>
-            </div>
-            <div class="plot-display"><a id="plot-link" href="./assets/rl_init_rate.png" aria-label="Open the displayed plot at full size"><img id="plot-image" src="./assets/rl_init_rate.png" alt="Fraction of training rollouts using a tool. Low stays high, Medium falls, and High falls sharply to near zero." width="620" height="400" loading="lazy"></a></div>
-            <div class="plot-legend"><span><i class="low-dot"></i>Low</span><span><i class="medium-dot"></i>Medium</span><span><i class="high-dot"></i>High</span></div>
-            <p id="plot-description" class="plot-description" aria-live="polite">Tool initiation measures how often a rollout makes at least one call. The model trained on the deepest demonstrations largely stops reaching for either tool.</p>
-            <noscript><p class="fig-note"><a href="./assets/rl_training_acc.png">Training accuracy</a> · <a href="./assets/rl_mean_tool_call.png">Call depth</a></p></noscript>
-          </figure>
-          <p>The same split shows up on held-out questions. From SFT to the end of RL, the share of answers that used a tool went from <strong>67.72% to 75.04%</strong> for Low, <strong>58.50% to 20.82%</strong> for Medium, and <strong>50.60% to 5.38%</strong> for High. Yet all three ended up within 1.5 percentage points of one another in overall accuracy.</p>
-          <div class="insight">
-            <p class="label">The hypothesis</p><h3>What if the important part happens <em>before</em> the call?</h3>
-            <p>One difference stood out. Before a call, a Low demonstration averaged <strong>623 reasoning tokens</strong>, Medium averaged <strong>302</strong>, and High just <strong>161</strong>. A model can imitate a long sequence of calls without learning what evidence each call is meant to obtain.</p>
-            <a href="./assets/sft_pre_call_token.png">See the original breakdown by tool</a>
-          </div>
-          <p>Our theoretical model offers an intuition. For a given question, if attempts that invoke a tool succeed less often than attempts that answer directly, rewarding correct answers can make tool calls rarer. Better demonstrations could improve what happens <em>when</em> a model calls, even if it never calls more often.</p>
-        </section>
-        <section class="chapter" id="filtering" aria-labelledby="filtering-title">
-          <p class="label section-label">Data design</p>
-          <h2 id="filtering-title">Filter the demonstrations by the reasoning before each call.</h2>
-          <p>We go back to the original High dataset. For each tool-using demonstration, we count the reasoning tokens immediately before each call and take their average. We rank Zoom and Code examples separately and keep the highest-scoring <strong>whole demonstrations</strong>. Direct answers have no calls to score, so we select them separately to preserve the mix.</p>
-          <figure class="budget">
-            <figcaption><span class="label">Supervised tokens</span><strong>One training budget, spent three ways</strong></figcaption>
-            <div class="budget-row"><div><b>Original High</b><span>2,000 examples</span></div><div class="budget-line high-budget"><i></i></div><span>100% × 1 epoch</span></div>
-            <div class="budget-row"><div><b>LF50</b><span>720 examples</span></div><div class="budget-line mid-budget"><i></i><i></i></div><span>50% × 2 epochs</span></div>
-            <div class="budget-row"><div><b>LF25</b><span>320 examples</span></div><div class="budget-line lf-budget"><i></i><i></i><i></i><i></i></div><span>25% × 4 epochs</span></div>
-            <p class="fig-note">Each segment is one pass through a dataset. The bars represent approximately equal cumulative exposure to assistant-supervised tokens.</p>
-          </figure>
-          <p>The “25” in LF25 means roughly <strong>25% of High’s supervised tokens per epoch</strong>. Those tokens happen to come from 16% of its examples. Repeating that smaller set four times lets us compare the choice of demonstrations at roughly the same training budget.</p>
-        </section>
-        <section class="chapter prior-results" id="evidence" aria-labelledby="prior-results-title">
-  <p class="label section-label">Benchmark results</p>
-  <h2 id="prior-results-title">Does filtering improve the final answer?</h2>
-  <p>After the same 32 reinforcement learning updates, LF25 answers more questions correctly than the original High model on every benchmark. On CharXiv, which asks questions about scientific charts, accuracy rises from 31.40% to 38.40%.</p>
-  <figure class="prior-data-block">
-    <table class="prior-data-table prior-results-table">
-      <caption>Final-answer accuracy with tools available <span>(%)</span></caption>
-      <thead>
-        <tr><th scope="col">Benchmark</th><th scope="col">High</th><th scope="col">LF50</th><th scope="col">LF25</th></tr>
-      </thead>
+          <div class="legend" aria-label="Plot legend"><span><i class="low"></i>Low</span><span><i class="medium"></i>Medium</span><span><i class="high"></i>High</span></div>
+          <figcaption>The same 32 RL updates, viewed through two measures. <a href="https://arxiv.org/pdf/2611.33648#page=1">Original training curves</a></figcaption>
+        </figure>
+        <p>The three models ended with similar accuracy, yet they acquired very different habits. On held-out questions, Low used a tool <strong>75% of the time</strong> after RL, Medium <strong>21%</strong>, and High only <strong>5%</strong>. The model that saw the most calls per demonstration became the least likely to start one.</p>
+      </section>
+      <section class="chapter" id="filtering" aria-labelledby="filtering-title">
+        <h2 id="filtering-title">Maybe the missing piece comes before the call.</h2>
+        <p>We went back to the demonstrations. Low averaged <strong>623 reasoning tokens before each call</strong>, Medium averaged 302, and High just 161. That suggested a hypothesis: a demonstration can show which tool to call while barely explaining what the model hopes to learn from it. If those calls rarely help produce a correct answer, RL gives the model little reason to keep making them.</p>
+        <p>To test that idea, we ranked complete High demonstrations by <strong>average reasoning length before each call</strong>, ranking Zoom and Code examples separately. We kept the highest-ranked examples and repeated them to spend roughly the same training budget. A length score gave us a simple way to select examples whose reasoning we could then test directly.</p>
+        <figure class="budget">
+          <figcaption>How the same supervision budget is spent</figcaption>
+          <div class="budget-row"><div><strong>High</strong><span>Full dataset</span></div><div class="passes full" aria-hidden="true"><i></i></div><span>100% × 1 pass</span></div>
+          <div class="budget-row"><div><strong>LF50</strong><span>Length-filtered</span></div><div class="passes half" aria-hidden="true"><i></i><i></i></div><span>50% × 2 passes</span></div>
+          <div class="budget-row"><div><strong>LF25</strong><span>Length-filtered</span></div><div class="passes quarter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>25% × 4 passes</span></div>
+          <p>LF25 keeps 25% of High’s supervised tokens in one pass. Those tokens come from 320 of the original 2,000 demonstrations.</p>
+        </figure>
+      </section>
+      <section class="chapter" id="evidence" aria-labelledby="evidence-title">
+  <h2 id="evidence-title">Do better demonstrations lead to better answers?</h2>
+  <p>We trained each model with the same RL procedure, then let it use tools on 6,431 held-out questions. Accuracy rose from <strong>66.24% with the full High dataset to 69.75% with LF25</strong>. LF25 improved on all five benchmarks. On ChartQA it called tools less often and still answered more questions correctly.</p>
+  <details class="benchmark-details">
+    <summary>See the five benchmarks</summary>
+    <table class="benchmark-table">
+      <caption>Final-answer accuracy with tools available (%)</caption>
+      <thead><tr><th scope="col">Benchmark</th><th scope="col">High</th><th scope="col">LF50</th><th scope="col">LF25</th></tr></thead>
       <tbody>
         <tr><th scope="row">V*Bench</th><td>84.29</td><td>84.82</td><td>86.91</td></tr>
         <tr><th scope="row">ChartQA</th><td>85.48</td><td>85.36</td><td>87.72</td></tr>
@@ -214,124 +125,44 @@
         <tr><th scope="row">WeMath</th><td>57.30</td><td>58.79</td><td>60.57</td></tr>
         <tr><th scope="row">CharXiv</th><td>31.40</td><td>37.20</td><td>38.40</td></tr>
       </tbody>
-      <tfoot>
-        <tr><th scope="row">All questions</th><td>66.24</td><td>67.92</td><td>69.75</td></tr>
-      </tfoot>
+      <tfoot><tr><th scope="row">All questions</th><td>66.24</td><td>67.92</td><td>69.75</td></tr></tfoot>
     </table>
-    <figcaption>Each of the 6,431 questions counts once in the pooled result. Models could also answer directly. <a href="https://arxiv.org/pdf/2611.33648#page=7">Table 2 in the paper</a></figcaption>
-  </figure>
-  <h3>Better outcomes when the model chooses a tool</h3>
-  <p>On ChartQA, High calls a tool on 2.2% of questions and LF25 on just 0.6%, even as overall accuracy improves. On MathVista and WeMath, calls become more frequent. The figures below separate two questions that an overall score can hide.</p>
-  <div class="outcome-pair">
-    <figure><figcaption><strong>When it calls, does it get the answer right?</strong></figcaption><a href="./assets/tool_conditional_accuracy.png" aria-label="Enlarge conditional accuracy plot"><img loading="lazy" src="./assets/tool_conditional_accuracy.png" width="1100" height="616" alt="Tool-using trajectories from the filtered models have higher final-answer success on the three plotted benchmarks."></a></figure>
-    <figure><figcaption><strong>How often does it call in the first place?</strong></figcaption><a href="./assets/tool_init_rate.png" aria-label="Enlarge initiation rate plot"><img loading="lazy" src="./assets/tool_init_rate.png" width="1100" height="601" alt="After filtering, initiation falls on ChartQA but rises on MathVista and WeMath."></a></figure>
-  </div>
-  <p class="fig-note">The left plot covers only the questions on which each model chose a tool. The right plot covers all questions in each benchmark. <a href="https://arxiv.org/pdf/2611.33648#page=9">Original Figure 4.</a></p>
+  </details>
 </section>
 
-<section class="chapter prior-ablations" id="ablations" aria-labelledby="prior-ablations-title">
-  <p class="label section-label">Ablations &amp; behavior</p>
-  <h2 id="prior-ablations-title">What explains the gain?</h2>
-  <p>Repeating fewer demonstrations gives the model more chances to learn the same solutions. Their source, length and mix of tools might also matter. We tested these explanations, then looked at what the trained models actually do with a tool.</p>
-
-  <div class="prior-question">
-    <h3><span class="prior-qmark">Q1</span> Would a random subset work?</h3>
-    <p>Random25 samples whole demonstrations from High. Like LF25, it contains 120 Code, 120 Zoom and 80 direct-answer examples, matches the supervised tokens in each group, and repeats them for four epochs. Matched-Random25 also approximates LF25’s mix of data sources, tools, call counts and trajectory lengths. Both sample without ranking pre-call reasoning.</p>
-    <table class="prior-data-table prior-control-table">
-      <caption>Pooled accuracy after RL <span>(%)</span></caption>
-      <thead><tr><th scope="col">Random25</th><th scope="col">Matched-Random25</th><th scope="col">LF25</th></tr></thead>
-      <tbody><tr><td>66.67</td><td>68.39</td><td>69.75</td></tr></tbody>
-    </table>
-    <p>Matching the mix recovers 1.72 percentage points. LF25 still leads by 1.36 points, suggesting that reasoning before each call tells us something the matching variables miss.</p>
-  </div>
-
-  <div class="prior-question">
-    <h3><span class="prior-qmark">Q2</span> Could we just pick the longest solutions?</h3>
-    <p>Total-Reasoning25 ranks demonstrations by all their reasoning tokens, including the final explanation. Six calls with 20 tokens before each accumulate 120 tokens. Two calls with 50 each accumulate only 100, yet show more reasoning at each decision. At the same 25% token budget, pooled accuracy is <strong>65.15%</strong> with total length and <strong>69.75%</strong> with LF25’s per-call average.</p>
-  </div>
-
-  <div class="prior-question">
-    <h3><span class="prior-qmark">Q3</span> What if the same call loses part of its explanation?</h3>
-    <p>We shortened the pre-call reasoning in the same LF50 demonstrations. We kept the opening sentences and the last sentence before each call, removing about half of the tokens. The question, tool arguments, tool output and final answer stayed the same.</p>
-    <p>Four passes through the shortened examples approximately match the pre-call tokens in two intact passes. Accuracy still falls from <strong>67.92% to 65.85%</strong>. A model may still see which axis to zoom in on, but lose the sentence explaining why its units determine the answer. Repetition cannot restore that logical step. <a href="https://arxiv.org/pdf/2611.33648#page=9">Selection and truncation experiments</a></p>
-  </div>
-
-  <div class="prior-question">
-    <h3><span class="prior-qmark">Q4</span> Does having tools actually help?</h3>
-    <p>We gave each post-RL model the same 6,431 questions twice, with the same decoding settings. Enabling Zoom and Code lowered High’s accuracy and raised LF25’s. The direction held on all five benchmarks.</p>
-    <table class="prior-data-table prior-access-table">
-      <caption>Effect of tool access on pooled accuracy</caption>
-      <thead><tr><th scope="col">Model</th><th scope="col">Tools off</th><th scope="col">Tools on</th><th scope="col">Change</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">High</th><td>68.90%</td><td>66.24%</td><td>−2.66 pp</td></tr>
-        <tr><th scope="row">LF25</th><td>68.57%</td><td>69.75%</td><td>+1.18 pp</td></tr>
-      </tbody>
-    </table>
-    <p class="prior-data-note">The change is in percentage points (pp) over all questions, including those the model answered directly. <a href="https://arxiv.org/pdf/2611.33648#page=10">Table 3 in the paper</a></p>
-  </div>
-
-  <div class="prior-question">
-    <h3><span class="prior-qmark">Q5</span> Which decisions improve?</h3>
-    <p>We sampled tool-using answers on MathVista and WeMath after SFT and again after RL. GPT-6.1-Sol assessed three decisions without seeing which checkpoint produced them.</p>
-    <dl class="prior-behavior-defs">
-      <dt>First-call justification</dt><dd>Given what the model already knew, was there a reason to call a tool? This is judged once per trajectory, before seeing the result.</dd>
-      <dt>Tool and arguments</dt><dd>For each call, did the model choose a suitable tool <em>and</em> supply inputs that solve the intended problem? Zooming into the wrong region fails even when Zoom is the right tool.</dd>
-      <dt>Use of Code output</dt><dd>Once Python executed successfully, did the model interpret and use the returned value correctly? This measure covers successful Code calls only.</dd>
-    </dl>
-    <div class="prior-behavior" data-prior-behavior>
-      <div class="prior-switch" role="group" aria-label="Choose a benchmark for the behavior assessment" hidden>
-        <button type="button" aria-controls="prior-audit-mathvista" aria-pressed="true">MathVista</button>
-        <button type="button" aria-controls="prior-audit-wemath" aria-pressed="false">WeMath</button>
-      </div>
-      <div id="prior-audit-mathvista" class="prior-audit">
-        <table class="prior-data-table prior-audit-table">
-          <caption>MathVista <span>· Share judged positively (%)</span></caption>
-          <thead>
-            <tr><th rowspan="2" scope="col">Decision</th><th colspan="2" scope="colgroup">After SFT</th><th colspan="2" scope="colgroup">After RL</th></tr>
-            <tr><th scope="col">High</th><th scope="col">LF25</th><th scope="col">High</th><th scope="col">LF25</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">First-call justification</th><td>31.2</td><td>34.4</td><td>62.5</td><td>46.9</td></tr>
-            <tr><th scope="row">Tool and arguments</th><td>33.3</td><td>34.9</td><td>21.5</td><td>35.5</td></tr>
-            <tr><th scope="row">Use of Code output</th><td>7.7</td><td>16.0</td><td>41.9</td><td>71.3</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div id="prior-audit-wemath" class="prior-audit">
-        <table class="prior-data-table prior-audit-table">
-          <caption>WeMath <span>· Share judged positively (%)</span></caption>
-          <thead>
-            <tr><th rowspan="2" scope="col">Decision</th><th colspan="2" scope="colgroup">After SFT</th><th colspan="2" scope="colgroup">After RL</th></tr>
-            <tr><th scope="col">High</th><th scope="col">LF25</th><th scope="col">High</th><th scope="col">LF25</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">First-call justification</th><td>28.1</td><td>46.9</td><td>18.2</td><td>43.8</td></tr>
-            <tr><th scope="row">Tool and arguments</th><td>37.6</td><td>42.9</td><td>57.1</td><td>65.6</td></tr>
-            <tr><th scope="row">Use of Code output</th><td>64.3</td><td>72.4</td><td>58.5</td><td>84.2</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <p>LF25 more often chooses appropriate tools and arguments and uses successful Code outputs correctly, on both benchmarks at both stages. The largest post-RL improvement is in using the returned value. For deciding <em>when to start</em>, High leads on MathVista after RL and LF25 leads on WeMath.</p>
-    <p class="prior-data-note">Each checkpoint could call tools on different questions. These rates cover observed calls only. A model that chose a direct answer never enters this sample. <a href="https://arxiv.org/pdf/2611.33648#page=11">Table 4</a> · <a href="https://arxiv.org/pdf/2611.33648#page=23">Judging protocol</a></p>
-  </div>
+<section class="chapter" id="ablations" aria-labelledby="ablations-title">
+  <h2 id="ablations-title">What mattered about the examples LF25 kept?</h2>
+  <p>Perhaps any small dataset would benefit from repetition, or perhaps LF25 simply picked longer solutions. We tried four ways of choosing whole demonstrations from High. Each aimed for about 25% of High’s supervised tokens per pass.</p>
+  <table class="control-table">
+    <caption>How the selection rule affects accuracy after RL</caption>
+    <thead><tr><th scope="col">Selection rule</th><th scope="col">Accuracy</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><strong>Random25</strong><small>Sample randomly, keeping LF25’s example counts and token budgets for Zoom, Code and direct answers.</small></th><td>66.67%</td></tr>
+      <tr><th scope="row"><strong>Matched-Random25</strong><small>Also match LF25’s mix of data sources, tools, call counts and trajectory lengths.</small></th><td>68.39%</td></tr>
+      <tr><th scope="row"><strong>Total-Reasoning25</strong><small>Rank by all reasoning in the demonstration, including the final explanation.</small></th><td>65.15%</td></tr>
+      <tr><th scope="row"><strong>LF25</strong><small>Rank by the average amount of reasoning before each call.</small></th><td><strong>69.75%</strong></td></tr>
+    </tbody>
+  </table>
+  <p>Matching the mix closes some of the gap. Total length fares worse. One explanation is that a long solution can make many calls and give little thought to any one of them. To test the reasoning itself, we removed middle sentences before each call in LF50 and kept the calls, returns and answers intact. With roughly equal exposure to pre-call tokens across training, accuracy fell from <strong>67.92% to 65.85%</strong>. Seeing how one step leads to the next appears to matter.</p>
+  <h3>Where did filtering help?</h3>
+  <p>We ran the same questions twice, with tools switched off and on. With access to tools, High’s accuracy <strong>fell by 2.66 percentage points</strong>. LF25’s accuracy <strong>rose by 1.18 points</strong>.</p>
+  <p>GPT-6.1-Sol then judged sampled tool calls on MathVista and WeMath. After both SFT and RL, LF25 more often chose a suitable <strong>tool and arguments</strong> and correctly used a successful <strong>Python result</strong>. For example, after RL on MathVista, correct use of successful outputs rose from 41.9% to 71.3%. Judgments of whether the first call was warranted were mixed after RL. The clearest improvement in these samples was what the model did once it chose to call. <a href="https://arxiv.org/pdf/2611.33648#page=10">Full tool-access and behavior results</a>.</p>
 </section>
-        <section class="chapter" id="robustness" aria-labelledby="robustness-title">
-          <p class="label section-label">Robustness</p>
-          <h2 id="robustness-title">Does the advantage survive a different run?</h2>
-          <p>We repeated the High–LF25 comparison with three training seeds, doubled the RL run length, and switched to a smaller backbone. LF25 kept the higher pooled tool-on accuracy in each comparison.</p>
-          <div class="table-wrap"><table class="robust-table"><caption>Post-RL accuracy across 6,431 benchmark questions (%)</caption><thead><tr><th scope="col">Training setting</th><th scope="col">Original High</th><th scope="col">LF25</th></tr></thead><tbody>
-            <tr><th scope="row">Qwen2.5-VL-7B · 32 steps, three seeds</th><td>67.47 ± 1.08</td><td>69.58 ± 0.19</td></tr>
-            <tr><th scope="row">Qwen2.5-VL-7B · 64 steps</th><td>66.13</td><td>69.35</td></tr>
-            <tr><th scope="row">Qwen3.5-4B · 32 steps</th><td>72.67</td><td>74.35</td></tr>
-          </tbody></table></div>
-          <p class="fig-note">The three-seed row gives the mean and sample standard deviation. All training and evaluation runs used two NVIDIA H200 GPUs per run. <a href="https://arxiv.org/pdf/2611.33648">Full settings in the robustness appendix.</a></p>
-          <p>The evidence is specific to these two tools, models and training setups. Pre-call length gives us an observable way to find useful demonstrations. It leaves open how to identify equally useful reasoning that takes fewer words.</p>
-        </section>
-        <section class="chapter cite" id="cite" aria-labelledby="cite-title">
-          <p class="label section-label">Citation</p><h2 id="cite-title">Cite PRIOR</h2>
-          <div class="citebox"><div class="citebar"><span class="label">BibTeX</span><button type="button" id="copy-citation" hidden>Copy BibTeX</button></div>
-          <pre><code id="bibtex">@misc{hu2026prior,
+      <section class="chapter closing" id="robustness" aria-labelledby="takeaway-title">
+        <h2 id="takeaway-title">What survives reinforcement learning?</h2>
+        <p>Across three training seeds, a longer RL run, and a second backbone, LF25 kept its accuracy advantage. In these experiments with Zoom and Python, a useful demonstration shows the model why it needs a tool, what to ask it, and how the result bears on the answer. An open question is how to recognize equally good reasoning when it takes fewer words.</p>
+        <details><summary>Robustness results</summary>
+          <table><caption>Pooled accuracy with tools available after RL (%)</caption><thead><tr><th scope="col">Comparison</th><th scope="col">High</th><th scope="col">LF25</th></tr></thead><tbody>
+          <tr><th scope="row">Qwen2.5-VL-7B · 32 updates, three seeds</th><td>67.47 ± 1.08</td><td>69.58 ± 0.19</td></tr>
+          <tr><th scope="row">Qwen2.5-VL-7B · 64 updates</th><td>66.13</td><td>69.35</td></tr>
+          <tr><th scope="row">Qwen3.5-4B · 32 updates</th><td>72.67</td><td>74.35</td></tr></tbody></table>
+          <p class="small">The three-seed result gives the mean and sample standard deviation. Each training and evaluation run used two NVIDIA H200 GPUs.</p>
+        </details>
+      </section>
+      <section class="chapter citation" id="cite" aria-labelledby="cite-title">
+        <h2 id="cite-title">Citation</h2>
+        <div class="citebar"><span>BibTeX</span><button type="button" id="copy" hidden>Copy citation</button></div>
+        <pre><code id="bibtex">@misc{hu2026prior,
   title = {{PRIOR}: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL},
   author = {Kaiwen Hu and Hyunin Lee and Joseph Suh and Serina Chang and Shuai Shao and Yong Zhang and Namyong Park and Xiaoqiang Luo and Luke Simon and Somayeh Sojoudi},
   year = {2026},
@@ -339,12 +170,11 @@
   archivePrefix = {arXiv},
   primaryClass = {cs.LG},
   url = {https://arxiv.org/abs/2611.33648}
-}</code></pre></div><span id="copy-status" role="status"></span>
-          <details class="funding"><summary>Acknowledgments</summary><p>This research was supported by the U.S. Army Research Laboratory and the U.S. Army Research Office under Grant W911NF2010219, the Office of Naval Research, the National Science Foundation, and Meta.</p></details>
-        </section>
-      </article>
-    </div>
+}</code></pre><span id="copy-status" role="status"></span>
+        <details><summary>Acknowledgments</summary><p>This research was supported by the U.S. Army Research Laboratory and the U.S. Army Research Office under Grant W911NF2010219, the Office of Naval Research, the National Science Foundation, and Meta.</p></details>
+      </section>
+    </article>
   </main>
-  <footer><div class="shell foot-row"><a class="wordmark" href="#top" aria-label="PRIOR, back to top"><span class="logo-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>PRIOR</a><div><a href="https://arxiv.org/abs/2611.33648">arXiv</a><a href="https://github.com/kaotty/PRIOR">Code</a><a href="#top">Back to top</a></div></div></footer>
+  <footer><a href="#top">Back to top</a></footer>
 </body>
 </html>
