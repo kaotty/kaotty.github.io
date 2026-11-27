@@ -1,0 +1,145 @@
+.prior-trace {
+  --pt-ink: #22363d;
+  --pt-paper: #fbf9f1;
+  --pt-rule: #a2a99e;
+  --pt-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--pt-ink);
+  border-radius: 7px;
+  background: var(--pt-paper);
+  color: var(--pt-ink);
+  box-shadow: 4px 4px 0 #c5c5b4;
+  font: 400 15px/1.42 "Inter", Arial, sans-serif;
+  text-align: left;
+  color-scheme: light;
+}
+.prior-trace *, .prior-trace *::after, .prior-trace *::before { box-sizing: border-box; }
+.prior-trace [hidden] { display: none !important; }
+
+.prior-trace__rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 15px;
+  min-height: 39px;
+  border-bottom: 1px solid var(--pt-ink);
+  background: #efeede;
+  color: var(--pt-ink);
+  font: 650 10px/1.2 var(--pt-mono);
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+.prior-trace__name { display: inline-flex; gap: 8px; align-items: center; }
+.prior-trace__mark {
+  width: 15px;
+  height: 11px;
+  border: 1px solid currentColor;
+  background: repeating-linear-gradient(90deg, transparent 0 2px, currentColor 2px 3px, transparent 3px 4px);
+}
+.prior-trace__tool {
+  padding: 2px 6px 3px;
+  border: 1px solid #849487;
+  border-radius: 2px;
+  color: #355246;
+  background: #e5eade;
+  font-size: 9px;
+}
+.prior-trace__display {
+  background: #192f3a;
+  border-bottom: 1px solid var(--pt-ink);
+  line-height: 0;
+}
+.prior-trace__chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  aspect-ratio: 448 / 206;
+  font-family: var(--pt-mono);
+}
+.prior-trace__legend, .prior-trace__axis, .prior-trace__values { font-family: var(--pt-mono); }
+.prior-trace__values { opacity: 0; }
+.prior-trace[data-active="answer"] .prior-trace__values { opacity: 1; }
+.prior-trace[data-active="call"] .prior-trace__scope,
+.prior-trace[data-active="call"] .prior-trace__connector { stroke: #ffab82; stroke-width: 1.5; }
+.prior-trace[data-active="call"] .prior-trace__scope rect { fill: #ff916c; fill-opacity: .13; }
+
+.prior-trace__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 16px 17px 14px;
+  background: var(--pt-paper);
+  color: var(--pt-ink);
+  text-align: left;
+  font-style: normal;
+}
+.prior-trace__note {
+  order: 0;
+  margin: 0 0 5px;
+  color: #59675e;
+  font: 550 9px/1.4 var(--pt-mono);
+  text-transform: uppercase;
+  letter-spacing: .115em;
+}
+.prior-trace__panel {
+  order: 1;
+  min-height: 66px;
+  outline-offset: 3px;
+}
+.prior-trace__panel p, .prior-trace__caption noscript p {
+  max-width: none;
+  margin: 0;
+  color: #41514f;
+  font: 400 14px/1.45 "Inter", Arial, sans-serif;
+  letter-spacing: normal;
+}
+.prior-trace__panel p.prior-trace__prompt {
+  margin: 0 0 3px;
+  color: var(--pt-ink);
+  font: 650 clamp(16px, 1.47vw, 20px)/1.25 "Inter", Arial, sans-serif;
+  letter-spacing: -.028em;
+}
+.prior-trace__nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  order: 2;
+  overflow: hidden;
+  border: 1px solid var(--pt-ink);
+  border-radius: 3px;
+}
+.prior-trace__nav button {
+  appearance: none;
+  display: block;
+  min-width: 0;
+  min-height: 34px;
+  margin: 0;
+  padding: 5px 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pt-ink);
+  cursor: pointer;
+  text-align: center;
+  text-transform: none;
+  font: 550 11px/1.25 var(--pt-mono);
+  letter-spacing: 0;
+  box-shadow: none;
+}
+.prior-trace__nav button + button { border-left: 1px solid var(--pt-ink); }
+.prior-trace__nav button:hover { background: #eaeada; }
+.prior-trace__nav button[aria-selected="true"] { background: var(--pt-ink); color: #fffcef; }
+.prior-trace__nav button:focus-visible { outline: 2px solid #ef905e; outline-offset: -3px; }
+.prior-trace__panel:focus-visible { outline: 2px solid #914b28; }
+@media (max-width: 540px) {
+  .prior-trace__caption { padding: 12px; }
+  .prior-trace__rail { min-height: 34px; padding: 7px 12px; }
+  .prior-trace__panel { min-height: 75px; }
+  .prior-trace__nav button { min-height: 42px; }
+}
