@@ -73,18 +73,7 @@ sup { font-size: .65em; line-height: 0; padding-left: 1px; }
 .plot-pair a { display: block; }.plot-pair img { width: 100%; height: auto; max-height: 252px; object-fit: contain; display: block; }
 .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.1rem; margin-block: .6rem .42rem; }
 .legend span { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; }.legend i { width: 16px; height: 3px; }.low { background: #557eaa; }.medium { background: #d79537; }.high { background: #c6584d; }
-.original-plots figcaption { text-align: center; color: #626b70; font-size: .89rem; line-height: 1.5; }
-.budget { margin-top: 1.25rem; padding: 1.25rem 1.45rem 1.1rem; background: #f6f8f9; border-radius: 6px; }
-.budget figcaption { margin-bottom: .45rem; font-size: 1.03rem; font-weight: 680; color: var(--title); }
-.budget-row { display: grid; grid-template-columns: 8.5rem 1fr 9.8rem; gap: 1rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid #dce2e5; }
-.budget-row > div:first-child { display: flex; flex-direction: column; }
-.budget-row > div:first-child span { color: #5d6871; font-size: .78rem; }.budget-row > span { font-size: .9rem; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
-.passes { display: flex; gap: 4px; height: 12px; }.passes i { flex: 1; border-radius: 1.5px; }.full i { background: #879296; }.half i { background: #7b9cb0; }.quarter i { background: #38668b; }
-.budget p, .chapter .small { font-size: .9rem; color: #58636b; line-height: 1.5; }
-.budget p { margin-top: .75rem; }
-.chapter details { border-block: 1px solid var(--line); margin: 1rem 0 0; padding: .72rem 0; }
-.chapter summary { cursor: pointer; font-weight: 600; color: var(--blue); font-size: .98rem; line-height: 1.45; }
-.chapter details[open] summary { margin-bottom: .9rem; }
+.chapter .small { font-size: .9rem; color: #58636b; line-height: 1.5; }
 .chapter table { width: 100%; border-collapse: collapse; margin-block: .8rem; color: var(--title); font-size: 1rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .chapter caption { font-size: .94rem; text-align: left; font-weight: 650; padding-bottom: .55rem; }
 .chapter tr { border-bottom: 1px solid var(--line); }.chapter th, .chapter td { padding: .58rem .7rem; }
@@ -108,11 +97,10 @@ footer { border-top: 1px solid var(--line); padding-block: 1.2rem 2rem; text-ali
   .masthead { padding: 2.2rem 1rem 0; }.masthead h1 { font-size: clamp(1.65rem,7.1vw,2.25rem); line-height: 1.1; }
   .authors { font-size: .99rem; line-height: 1.55; }.affiliations { gap: .15rem .85rem; font-size: .89rem; }.resources a { font-size: .93rem; min-height: 40px; padding-inline: .84rem; }
   .summary,.article,footer { width: calc(100% - 2.25rem); }.intro-scene { width: calc(100% - 1.75rem); }.summary { margin-top: 1.65rem; font-size: 1.09rem; line-height: 1.53; }.intro-scene { margin-top: 1.25rem; }
-  .chapter p { font-size: 1.02rem; line-height: 1.6; }.chapter .small,.budget p { font-size: .88rem; }
+  .chapter p { font-size: 1.02rem; line-height: 1.6; }.chapter .small { font-size: .88rem; }
   .pipeline { grid-template-columns: 1fr; gap: .6rem; padding-inline: .35rem; }.pipeline p { font-size: .94rem; }
   .connector { width: 18px; height: 19px; overflow: hidden; }.connector svg { width: 18px; transform: rotate(90deg); }
   .plot-pair { gap: 1rem; grid-template-columns: 1fr; }.plot-pair img { max-height: 230px; }.plot-pair h3 { margin-bottom: .2rem; }
-  .budget { padding: 1rem; }.budget-row { grid-template-columns: 5.4rem 1fr 7.3rem; gap: .4rem; }.budget-row > span { font-size: .79rem; }
   .chapter table { font-size: .9rem; }.chapter th,.chapter td { padding: .47rem .36rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
