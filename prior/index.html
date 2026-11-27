@@ -31,48 +31,80 @@
 
     <div class="summary"><p><strong>TL;DR</strong> &nbsp;What a model learns about a tool depends on the reasoning it sees <em>before</em> the call. At roughly the same training budget, selecting demonstrations with more reasoning per call improved accuracy on all five benchmarks after reinforcement learning. On some benchmarks, the model even used tools less often.</p></div>
 
-    <div class="intro-scene" id="example"><figure class="prior-scene" data-scene aria-labelledby="scene-question">
-  <figcaption class="prior-scene__cap">
-    <span class="prior-scene__kicker">Worked example · ChartQA</span>
+    <div class="intro-scene" id="example"><figure class="trace-scene" data-scene aria-labelledby="scene-question">
+  <figcaption class="trace-caption">
+    <span class="trace-kicker">Worked example · ChartQA</span>
     <strong id="scene-question">What percentage of 2024 revenue came from 4G and 5G?</strong>
   </figcaption>
-  <div class="prior-scene__plot">
-    <div class="prior-scene__paper">
-      <img src="./assets/chartqa_input.png" width="993" height="312" alt="Original revenue chart. In 2024, 2G earned 25, 3G earned 40, 4G earned 540, and 5G earned 210 billion US dollars.">
-      <svg class="prior-scene__markup" viewBox="0 0 993 312" aria-hidden="true">
-        <rect class="prior-scene__shade" x="71" y="74" width="699" height="194" rx="3"/>
-        <rect class="prior-scene__selection" x="778" y="100" width="151" height="177" rx="4"/>
-        <path class="prior-scene__under" d="M786 277v6h132v-6"/>
+  <div class="trace-chart">
+    <div class="trace-canvas">
+      <img src="./assets/chartqa_input.png" width="993" height="312" alt="Chart of mobile network revenues. The 2024 bars show 2G at 25, 3G at 40, 4G at 540 and 5G at 210 billion U.S. dollars.">
+      <svg viewBox="0 0 993 312" aria-hidden="true">
+        <rect x="71" y="77" width="695" height="188" fill="white" opacity=".35"/>
+        <rect class="trace-box" x="779" y="105" width="150" height="174" rx="4"/>
       </svg>
     </div>
   </div>
-  <div class="prior-scene__screen">
-    <div class="prior-scene__row" data-shot="0" hidden>
-      <div class="prior-scene__reason"><span class="prior-scene__speaker">Read the chart</span><p>4G and 5G earned $750B together. What should Python divide that by?</p></div>
-      <div class="prior-scene__math" aria-label="4G plus 5G equals 750 billion dollars"><span>540 + 210</span><span class="prior-scene__equals">=</span><b>750</b></div>
+
+  <div class="trace-toolbar" hidden>
+    <div class="trace-picks" role="group" aria-label="Choose a model to inspect">
+      <button type="button" data-pick="high" aria-controls="trace-high" aria-pressed="true">Original High</button>
+      <button type="button" data-pick="lf50" aria-controls="trace-lf50" aria-pressed="false">LF50</button>
     </div>
-    <div class="prior-scene__row" data-shot="1" hidden>
-      <div class="prior-scene__reason"><span class="prior-scene__speaker">Original High calls Python</span><p>The model divides by 4G revenue alone. That makes the share exceed 100%.</p></div>
-      <div class="prior-scene__math" aria-label="750 divided by 540 equals 138.89 percent"><span class="prior-scene__fraction"><span>750</span><span>540</span></span><span class="prior-scene__equals">=</span><b>138.89%</b></div>
-    </div>
-    <div class="prior-scene__row" data-shot="2" hidden>
-      <div class="prior-scene__reason"><span class="prior-scene__speaker">LF50 calls Python</span><p>This model adds all four categories first. Total 2024 revenue was $815B.</p></div>
-      <div class="prior-scene__math" aria-label="750 divided by 815 equals 92.02 percent"><span class="prior-scene__fraction"><span>750</span><span>815</span></span><span class="prior-scene__equals">=</span><b>92.02%</b></div>
-    </div>
-    <div class="prior-scene__row prior-scene__end" data-shot="3">
-      <div class="prior-scene__reason"><span class="prior-scene__speaker">What changed?</span><p>Python executed both calculations correctly. The reasoning before the call determined the denominator.</p></div>
-      <div class="prior-scene__ending"><span>Original High <b>138.89%</b></span><span>LF50 <b>92.02%</b></span></div>
-    </div>
+    <button class="trace-play" type="button" data-play><span class="play-glyph" aria-hidden="true"></span><span data-play-label>Play</span></button>
   </div>
-  <div class="prior-scene__control" hidden>
-    <button type="button" class="prior-scene__action" aria-label="Pause animation"><span class="prior-scene__symbol" aria-hidden="true"></span><span data-scene-button-label>Pause</span></button>
-    <div class="prior-scene__track" aria-hidden="true"><i></i></div>
-    <span class="prior-scene__counter" aria-hidden="true">1 / 4</span>
+  <div class="trace-progress" aria-hidden="true" hidden><i></i></div>
+
+  <div class="trace-panels">
+    <section class="trace-card" data-model="high" id="trace-high" aria-labelledby="trace-high-title">
+      <h3 id="trace-high-title">Original High <span>One bar becomes the total</span></h3>
+      <div class="trace-columns">
+        <div class="reasoning-column">
+          <h4>Pre-call reasoning</h4>
+          <p>The model reads 4G as <strong>540</strong> and 5G as <strong>210</strong> billion dollars. It then makes this claim:</p>
+          <blockquote class="reason-key">“The total revenue for all generations in 2024 is <mark>540</mark> billion U.S. dollars.”</blockquote>
+          <p>That assigns the value of the 4G bar to the whole market. The same <strong>540</strong> goes straight into the denominator.</p>
+        </div>
+        <div class="code-column">
+          <h4>Generated Python</h4>
+          <pre><code>total_4G_5G_2024 = 750
+<span class="denominator">total_revenue_2024 = 540</span>
+percentage = (
+    total_4G_5G_2024 /
+    total_revenue_2024
+) * 100
+print(percentage)</code></pre>
+          <div class="stdout"><span>Tool return</span><samp>138.88888888888889</samp></div>
+        </div>
+      </div>
+      <p class="trace-outcome"><span class="outcome-label">Final answer</span><strong>138.89%</strong><span class="outcome-note">The predicted share exceeds the entire market.</span></p>
+    </section>
+
+    <section class="trace-card" data-model="lf50" id="trace-lf50" aria-labelledby="trace-lf50-title">
+      <h3 id="trace-lf50-title">LF50 <span>All four bars make up the total</span></h3>
+      <div class="trace-columns">
+        <div class="reasoning-column">
+          <h4>Pre-call reasoning</h4>
+          <p>The model first defines the total as <q>the sum of the revenues for 2G, 3G, 4G, and 5G</q>. It reads the four bars and writes:</p>
+          <blockquote class="reason-key"><span class="trace-sum">25 + 40 + 540 + 210 = <mark>815</mark></span></blockquote>
+          <p>The numerator still uses just 4G and 5G. Python now divides their combined revenue by <strong>815</strong>, the whole market.</p>
+        </div>
+        <div class="code-column">
+          <h4>Generated Python</h4>
+          <pre><code>revenue_4G_2024 = 540
+revenue_5G_2024 = 210
+<span class="denominator">total_revenue_2024 = 25 + 40 + 540 + 210</span>
+percentage_4G_5G_2024 = (
+    revenue_4G_2024 + revenue_5G_2024
+) / total_revenue_2024 * 100
+print(percentage_4G_5G_2024)</code></pre>
+          <div class="stdout"><span>Tool return</span><samp>92.02453987730061</samp></div>
+        </div>
+      </div>
+      <p class="trace-outcome"><span class="outcome-label">Final answer</span><strong>92.02%</strong><span class="outcome-note">4G and 5G account for 750 of 815 billion dollars.</span></p>
+    </section>
   </div>
-  <div class="prior-scene__notes">
-    <details><summary>Read the example</summary><p>In 2024, revenues in billions were 25 (2G), 40 (3G), 540 (4G) and 210 (5G). Original High asked Python to divide 750 by 540, giving 138.89%. LF50 divided the same 750 by 25 + 40 + 540 + 210, giving 92.02%.</p></details>
-    <a href="https://arxiv.org/pdf/2611.33648#page=8">Original traces in Figure 3</a>
-  </div>
+  <p class="trace-source">Reasoning excerpts with annotations. Python line breaks adapted for display. <a href="https://arxiv.org/pdf/2611.33648#page=8">Original traces in Figure 3</a></p>
 </figure></div>
 
     <article class="article" id="article">
