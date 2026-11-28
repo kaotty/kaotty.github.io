@@ -34,7 +34,7 @@ Under review.
 __Reinforcement Learning via Value Gradient Flow__  
 Haoran Xu*, __Kaiwen Hu*__, Somayeh Sojoudi, Amy Zhang  
 In ICLR 2026.  
-[PDF](https://arxiv.org/abs/2604.14265) | [Code](https://github.com/ryanxhr/vgf)
+[PDF](https://arxiv.org/abs/2604.14265) | [Code](https://github.com/ryanxhr/vgf) | [Project page](https://ryanxhr.github.io/vgf/)
 
 __Projection Head is Secretly an Information Bottleneck__  
 Zhuo Ouyang*, __Kaiwen Hu*__, Qi Zhang, Yifei Wang, Yisen Wang  
