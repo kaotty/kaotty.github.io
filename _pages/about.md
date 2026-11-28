@@ -6,26 +6,28 @@ redirect_from:
   - /about.html
 ---
 
-I'm a second-year PhD student at UC Berkeley EECS, advised by Prof. Somayeh Sojoudi. I got my BS in computer science from Peking University previously, working with Prof. Yisen Wang and Dr. Yifei Wang on self-supervised learning and Prof. Lin Yang (UCLA) on reinforcement learning. My current research interest is reinforcement learning, including offline RL algorithms and RL for post-training LLMs and VLMs.
+I'm a second-year PhD student at UC Berkeley EECS, advised by Prof. Somayeh Sojoudi. I got my BS in computer science from Peking University previously, working with Prof. Yisen Wang and Dr. Yifei Wang on self-supervised learning and Prof. Lin Yang (UCLA) on reinforcement learning.
 
-My CV is [here](https://github.com/kaotty/kaotty.github.io/blob/master/files/CV%20Oct%202026.pdf).
+My CV is [here](https://github.com/kaotty/kaotty.github.io/blob/master/files/CV%20Nov%202026.pdf).
 
 Email: kaiwen_hu [at] berkeley (dot) edu
 
 ## Research Interests
-- Offline RL: Developing scalable offline RL algorithms that can solve long-horizon tasks.
-- RL for post-training: Understanding how SFT, especially in tool-integrated reasoning, shapes the initialization and learning dynamics of the subsequent RL stage.
+- Multimodal Reasoning and Tool Use: Understanding how SFT shapes RL dynamics to improve reasoning and reliable tool use in multimodal language models.
+- Reinforcement Learning: Developing scalable RL algorithms on long-horizon tasks.
+- On-policy Distillation: Exploring how to enable decision-level knowledge transfer and selective supervision for long-horizon reasoning.
 
 ## News
+- 2026.08: I completed my summer internship at the Apple Foundation Model team.
 - 2026.01: Our paper on value gradient flow is accepted by ICLR 2026!
 - 2025.08: I am excited to start my PhD at UC Berkeley.
 - 2025.03: I have accepted the PhD offer from UC Berkeley EECS. Many thanks!
 - 2025.01: Our paper on contrastive learning theory is accepted by ICLR 2025!
 - 2024.09: Our paper on equivariant self-supervised learning theory is accepted by NeurIPS 2024!
 
-## Publications
+## Publications and Preprints
 __PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL__  
-Kaiwen Hu, Hyunin Lee, Joseph Suh, Serina Chang, Shuai Shao, Yong Zhang, Namyong Park, Xiaoqiang Luo, Luke Simon, Somayeh Sojoudi  
+__Kaiwen Hu__, Hyunin Lee, Joseph Suh, Serina Chang, Shuai Shao, Yong Zhang, Namyong Park, Xiaoqiang Luo, Luke Simon, Somayeh Sojoudi  
 Under review.  
 [PDF](https://arxiv.org/abs/2611.33648) | [Code](https://github.com/kaotty/PRIOR) | [Project page](/blog/prior/)
 
