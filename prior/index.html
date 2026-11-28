@@ -211,16 +211,61 @@ print(percentage_4G_5G_2024)</code></pre>
 
 <section class="chapter" id="ablations" aria-labelledby="ablations-title">
   <h2 id="ablations-title">Ablations and analysis</h2>
-  <p>We test three explanations for the gains from pre-call length filtering. We report pooled post-RL accuracy with tools available across the five benchmarks.</p>
+  <p>Each comparison reports post-RL accuracy with tools available. Overall accuracy pools all 6,431 questions across the five benchmarks. <a href="https://arxiv.org/pdf/2611.33648#page=7">Table 2 in the paper</a></p>
 
-  <h3>Can random selection recover the LF25 gain?</h3>
-  <p>Random25 samples whole High demonstrations at random, matching LF25’s example counts and supervised-token budgets for Code, Zoom and direct answers. Matched-Random25 also approximates LF25’s mix of data sources, tool types, call depths and trajectory lengths. Random25 reaches <strong>66.67%</strong> and Matched-Random25 reaches <strong>68.39%</strong>. Matching closes part of the gap to LF25, which reaches <strong>69.75%</strong>.</p>
+  <h3 id="random-selection">Can random selection recover the LF25 gain?</h3>
+  <p>Random25 samples whole High demonstrations at random, matching LF25’s example counts and supervised-token budgets for Code, Zoom and direct answers. Matched-Random25 also approximates LF25’s mix of data sources, tool types, call depths and trajectory lengths.</p>
+  <table class="ablation-table">
+    <caption>Random selection and pre-call length filtering · Accuracy (%)</caption>
+    <thead><tr><th scope="col">Benchmark</th><th scope="col">Random25</th><th scope="col">Matched-<wbr>Random25</th><th scope="col">LF25</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">V*Bench</th><td>81.68</td><td>85.34</td><td><strong>86.91</strong></td></tr>
+        <tr><th scope="row">ChartQA</th><td>82.20</td><td>87.16</td><td><strong>87.72</strong></td></tr>
+        <tr><th scope="row">MathVista</th><td>66.90</td><td>67.40</td><td><strong>68.90</strong></td></tr>
+        <tr><th scope="row">WeMath</th><td>60.34</td><td>57.14</td><td><strong>60.57</strong></td></tr>
+        <tr><th scope="row">CharXiv</th><td>35.80</td><td><strong>38.80</strong></td><td>38.40</td></tr>
+    </tbody>
+    <tfoot>
+        <tr><th scope="row">Overall</th><td>66.67</td><td>68.39</td><td><strong>69.75</strong></td></tr>
+    </tfoot>
+  </table>
+  <p class="ablation-result">Matching raises pooled accuracy from 66.67% to 68.39%. LF25 still leads by <strong>1.36 percentage points</strong> overall and scores higher on four of the five benchmarks. CharXiv is the exception: Matched-Random25 scores 38.80% and LF25 scores 38.40%.</p>
 
-  <h3>Would selecting the longest reasoning traces work as well?</h3>
-  <p>Total-Reasoning25 ranks demonstrations by all reasoning tokens before calls and in the final response. A trajectory can rank highly simply by making many calls, each with little explanation of what information is missing. Averaging over calls removes that advantage. At the same 25% token budget, LF25 leads on all five benchmarks. Pooled accuracy is <strong>65.15%</strong> for Total-Reasoning25 and <strong>69.75%</strong> for LF25.</p>
+  <h3 id="total-reasoning">Would selecting the longest reasoning traces work as well?</h3>
+  <p>Total-Reasoning25 ranks demonstrations by the total number of reasoning tokens across all calls and the final response. LF25 ranks them by the average number of reasoning tokens immediately before each call. Both retain about 25% of High’s supervised tokens per epoch.</p>
+  <table class="ablation-table">
+    <caption>Total reasoning length and average pre-call reasoning length · Accuracy (%)</caption>
+    <thead><tr><th scope="col">Benchmark</th><th scope="col">Total-<wbr>Reasoning25</th><th scope="col">LF25</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">V*Bench</th><td>76.44</td><td><strong>86.91</strong></td></tr>
+        <tr><th scope="row">ChartQA</th><td>83.56</td><td><strong>87.72</strong></td></tr>
+        <tr><th scope="row">MathVista</th><td>66.20</td><td><strong>68.90</strong></td></tr>
+        <tr><th scope="row">WeMath</th><td>54.57</td><td><strong>60.57</strong></td></tr>
+        <tr><th scope="row">CharXiv</th><td>34.30</td><td><strong>38.40</strong></td></tr>
+    </tbody>
+    <tfoot>
+        <tr><th scope="row">Overall</th><td>65.15</td><td><strong>69.75</strong></td></tr>
+    </tfoot>
+  </table>
+  <p class="ablation-result">LF25 scores higher on all five benchmarks, with a pooled advantage of <strong>4.60 percentage points</strong>. A trace can be long because it makes many calls, even when it gives little justification for any one of them. Averaging over calls makes the selection sensitive to how much reasoning precedes each decision.</p>
 
-  <h3>What happens when we shorten pre-call reasoning on the same examples?</h3>
-  <p>We removed middle sentences from LF50’s pre-call reasoning, keeping roughly half its tokens. Questions, tool calls, arguments, observations and final answers stayed the same. Even with comparable cumulative exposure to pre-call tokens, accuracy fell on all five benchmarks. Pooled accuracy dropped from <strong>67.92%</strong> for intact LF50 to <strong>65.85%</strong> for LF50-Truncated. This suggests that the reasoning connecting the available evidence to the next call is part of what the model learns.</p>
+  <h3 id="pre-call-truncation">What happens when we shorten pre-call reasoning on the same examples?</h3>
+  <p>We removed middle sentences from LF50’s pre-call reasoning, keeping roughly half its tokens. The questions, tool calls, arguments, observations and final answers stayed the same. Four epochs on LF50-Truncated and two on intact LF50 gave comparable cumulative exposure to pre-call tokens.</p>
+  <table class="ablation-table">
+    <caption>Truncated and intact reasoning on the same LF50 examples · Accuracy (%)</caption>
+    <thead><tr><th scope="col">Benchmark</th><th scope="col">LF50-<wbr>Truncated</th><th scope="col">LF50</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">V*Bench</th><td>75.92</td><td><strong>84.82</strong></td></tr>
+        <tr><th scope="row">ChartQA</th><td>84.32</td><td><strong>85.36</strong></td></tr>
+        <tr><th scope="row">MathVista</th><td>63.90</td><td><strong>67.70</strong></td></tr>
+        <tr><th scope="row">WeMath</th><td>58.05</td><td><strong>58.79</strong></td></tr>
+        <tr><th scope="row">CharXiv</th><td>33.30</td><td><strong>37.20</strong></td></tr>
+    </tbody>
+    <tfoot>
+        <tr><th scope="row">Overall</th><td>65.85</td><td><strong>67.92</strong></td></tr>
+    </tfoot>
+  </table>
+  <p class="ablation-result">Truncation lowers accuracy on all five benchmarks. Pooled accuracy falls from 67.92% to 65.85%, a drop of <strong>2.07 percentage points</strong>. This suggests that the intermediate steps connecting the evidence to the next tool call are part of what the model learns.</p>
 </section>
 
 <section class="chapter closing" id="robustness" aria-labelledby="takeaway-title">

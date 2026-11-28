@@ -87,3 +87,17 @@
 @media print {
   .prior-stats { break-inside: avoid; print-color-adjust: exact; }
 }
+
+#ablations .ablation-table {
+  margin-block: 1.05rem .85rem;
+}
+.ablation-table th:first-child { width: 30%; }
+.ablation-table tfoot th, .ablation-table tfoot td { border-top: 1px solid #acbac3; }
+.ablation-table strong { color: #25516f; font-weight: 680; }
+#ablations .ablation-result + h3 { margin-top: 1.95rem; }
+@media (max-width: 480px) {
+  .chapter .ablation-table { font-size: .89rem; }
+  .chapter .ablation-table thead th { font-size: .83rem; }
+  .chapter .ablation-table th, .chapter .ablation-table td { padding: .46rem .22rem; }
+  .ablation-table th:first-child { width: auto; }
+}
