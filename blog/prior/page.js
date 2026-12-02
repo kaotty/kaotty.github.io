@@ -17,3 +17,25 @@
     }
   });
 })();
+
+(() => {
+  if (location.origin !== "https://kaotty.github.io" ||
+      !["/blog/prior/", "/blog/prior/index.html", "/blog/prior"].includes(location.pathname) ||
+      navigator.globalPrivacyControl === true || navigator.doNotTrack === "1") return;
+
+  function countWhenVisible() {
+    if (document.visibilityState !== "visible" || document.prerendering) return;
+    document.removeEventListener("visibilitychange", countWhenVisible);
+    document.removeEventListener("prerenderingchange", countWhenVisible);
+    fetch("https://prior-visit-counter.kaiwen-hu.chatgpt.site/visit", {
+      method: "POST",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true
+    }).catch(() => {});
+  }
+
+  document.addEventListener("visibilitychange", countWhenVisible);
+  document.addEventListener("prerenderingchange", countWhenVisible);
+  countWhenVisible();
+})();
